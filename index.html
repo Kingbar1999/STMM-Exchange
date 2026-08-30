@@ -64,7 +64,6 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // Tax တွက်ချက်သည့် Logic အသစ်
         function calculateTaxUI() {
             const amount = parseFloat(document.getElementById('amountInput').value) || 0;
             const taxBox = document.getElementById('taxBox');
@@ -98,7 +97,27 @@
 
         document.getElementById('exchangeForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            // Form submission logic...
+            
+            const formData = new FormData(this);
+            formData.append('user_id', tg.initDataUnsafe?.user?.id || 'Unknown');
+            formData.append('username', tg.initDataUnsafe?.user?.username || 'No Username');
+
+            try {
+                const response = await fetch('/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                if (result.status === 'success') {
+                    alert('STMM Exchange Request အောင်မြင်ပါသည်။ Admin မှ စစ်ဆေးပြီး အမြန်ဆုံး ငွေလွှဲပေးပါမည်။');
+                    tg.close();
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (err) {
+                alert('Request ပို့၍ မရပါခင်ဗျာ။');
+            }
         });
     </script>
 
