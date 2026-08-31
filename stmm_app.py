@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 # ----------------------------------------------------
 
-BOT_TOKEN = "8757540341:AAHksQv1dX1n0NSXll2D0p-DYzqzkUsy-5Q"
+BOT_TOKEN = os.environ.get("8757540341:AAHksQv1dX1n0NSXll2D0p-DYzqzkUsy-5Q")
 CHAT_ID = "-1004291276307"
 # ----------------------------------------------------
 
